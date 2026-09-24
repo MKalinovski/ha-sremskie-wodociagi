@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Śremskie Wodociągi eBOK",
+        "description": "Zaloguj się kontem eBOK (ebok.sremskiewodociagi.pl).",
+        "data": {
+          "username": "Identyfikator lub e-mail",
+          "password": "Hasło"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Śremskie Wodociągi eBOK",
+        "description": "Dane logowania eBOK straciły ważność. Zaloguj się ponownie.",
+        "data": {
+          "username": "Identyfikator lub e-mail",
+          "password": "Hasło"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nieprawidłowy identyfikator lub hasło.",
+      "cannot_connect": "Nie można połączyć się z portalem eBOK.",
+      "unknown": "Nieoczekiwany błąd."
+    },
+    "abort": {
+      "already_configured": "To konto jest już skonfigurowane.",
+      "reauth_successful": "Ponowne uwierzytelnienie powiodło się."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "reading": { "name": "Stan wodomierza" },
+      "consumption": { "name": "Zużycie" },
+      "alarm": { "name": "Alarm" },
+      "balance": { "name": "Saldo" },
+      "next_payment": { "name": "Następna płatność" },
+      "last_invoice": { "name": "Ostatnia faktura" }
+    }
+  }
+}

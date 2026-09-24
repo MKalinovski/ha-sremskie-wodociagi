@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Śremskie Wodociągi eBOK",
+        "description": "Sign in with your eBOK (ebok.sremskiewodociagi.pl) account.",
+        "data": {
+          "username": "Identifier or e-mail",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Śremskie Wodociągi eBOK",
+        "description": "Your eBOK credentials are no longer valid. Please sign in again.",
+        "data": {
+          "username": "Identifier or e-mail",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid identifier or password.",
+      "cannot_connect": "Could not connect to the eBOK portal.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "reading": { "name": "Meter reading" },
+      "consumption": { "name": "Consumption" },
+      "alarm": { "name": "Alarm" },
+      "balance": { "name": "Balance" },
+      "next_payment": { "name": "Next payment" },
+      "last_invoice": { "name": "Last invoice" }
+    }
+  }
+}
