@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+from datetime import date
 
 # Import api.py directly (stdlib-only) without triggering the HA package __init__.
 _ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -24,6 +25,7 @@ from api import (  # noqa: E402
     find_region_ajax_id,
     invoice_from_row,
     meter_from_row,
+    parse_date,
     parse_pl_number,
     _extract_redirect_url,
     _extract_session,
@@ -164,6 +166,15 @@ def test_next_payment_helpers() -> None:
     assert data.total_unpaid == 42.50
     assert data.latest_invoice.number == "A"  # first row as served
     assert data.next_payment.number == "C"  # earliest due date among unpaid
+    assert data.next_due_date == date(2026, 7, 31)
+    assert SremData(invoices=[data.invoices[0]]).next_due_date is None  # all paid
+
+
+def test_parse_date() -> None:
+    assert parse_date("2026-07-31") == date(2026, 7, 31)
+    assert parse_date("31.07.2026") == date(2026, 7, 31)
+    assert parse_date(None) is None
+    assert parse_date("2026-02-31") is None  # impossible date
 
 
 def test_balance_from_values() -> None:

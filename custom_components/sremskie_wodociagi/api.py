@@ -28,6 +28,7 @@ import json
 import logging
 import re
 from dataclasses import dataclass, field
+from datetime import date
 from html.parser import HTMLParser
 from http.cookies import SimpleCookie
 from urllib.parse import urlencode, urljoin, urlparse
@@ -134,6 +135,17 @@ def _date_key(value: str | None) -> tuple[int, int, int]:
     return (9999, 12, 31)
 
 
+def parse_date(value: str | None) -> date | None:
+    """Parse a YYYY-MM-DD / DD.MM.YYYY string into a ``date`` (None if absent/invalid)."""
+    key = _date_key(value)
+    if key == (9999, 12, 31):
+        return None
+    try:
+        return date(*key)
+    except ValueError:
+        return None
+
+
 @dataclass
 class SremData:
     balance: float | None = None
@@ -157,6 +169,12 @@ class SremData:
     def next_payment(self) -> Invoice | None:
         unpaid = self.unpaid_invoices
         return min(unpaid, key=lambda i: _date_key(i.due_date)) if unpaid else None
+
+    @property
+    def next_due_date(self) -> date | None:
+        """Due date of the nearest unpaid invoice (None when everything is paid)."""
+        nxt = self.next_payment
+        return parse_date(nxt.due_date) if nxt else None
 
 
 # --------------------------------------------------------------------------- #

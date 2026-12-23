@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -66,6 +67,7 @@ async def async_setup_entry(
     entities: list[SensorEntity] = [
         BalanceSensor(coordinator, entry),
         NextPaymentSensor(coordinator, entry),
+        PaymentDueDateSensor(coordinator, entry),
         LastInvoiceSensor(coordinator, entry),
     ]
     for meter in coordinator.data.meters if coordinator.data else []:
@@ -127,6 +129,21 @@ class NextPaymentSensor(_AccountSensor):
             "next_amount": nxt.amount_due if nxt else None,
             "next_number": nxt.number if nxt else None,
         }
+
+
+class PaymentDueDateSensor(_AccountSensor):
+    """Due date of the nearest unpaid invoice; unknown when everything is paid."""
+
+    _attr_translation_key = "payment_due_date"
+    _attr_device_class = SensorDeviceClass.DATE
+    _attr_icon = "mdi:calendar-clock"
+
+    def __init__(self, coordinator: SremCoordinator, entry: ConfigEntry) -> None:
+        super().__init__(coordinator, entry, "payment_due_date")
+
+    @property
+    def native_value(self) -> date | None:
+        return self.coordinator.data.next_due_date if self.coordinator.data else None
 
 
 class LastInvoiceSensor(_AccountSensor):

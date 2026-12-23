@@ -30,12 +30,27 @@
   },
   "entity": {
     "sensor": {
-      "reading": { "name": "Stan wodomierza" },
-      "consumption": { "name": "Zużycie" },
-      "alarm": { "name": "Alarm" },
-      "balance": { "name": "Saldo" },
-      "next_payment": { "name": "Następna płatność" },
-      "last_invoice": { "name": "Ostatnia faktura" }
+      "reading": {
+        "name": "Stan wodomierza"
+      },
+      "consumption": {
+        "name": "Zużycie"
+      },
+      "alarm": {
+        "name": "Alarm"
+      },
+      "balance": {
+        "name": "Saldo"
+      },
+      "next_payment": {
+        "name": "Następna płatność"
+      },
+      "last_invoice": {
+        "name": "Ostatnia faktura"
+      },
+      "payment_due_date": {
+        "name": "Termin płatności"
+      }
     }
   }
 }

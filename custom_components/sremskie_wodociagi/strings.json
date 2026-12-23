@@ -30,12 +30,27 @@
   },
   "entity": {
     "sensor": {
-      "reading": { "name": "Meter reading" },
-      "consumption": { "name": "Consumption" },
-      "alarm": { "name": "Alarm" },
-      "balance": { "name": "Balance" },
-      "next_payment": { "name": "Next payment" },
-      "last_invoice": { "name": "Last invoice" }
+      "reading": {
+        "name": "Meter reading"
+      },
+      "consumption": {
+        "name": "Consumption"
+      },
+      "alarm": {
+        "name": "Alarm"
+      },
+      "balance": {
+        "name": "Balance"
+      },
+      "next_payment": {
+        "name": "Next payment"
+      },
+      "last_invoice": {
+        "name": "Last invoice"
+      },
+      "payment_due_date": {
+        "name": "Payment due date"
+      }
     }
   }
 }
